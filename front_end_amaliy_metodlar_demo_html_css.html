@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar - 5 Ta O'qitish Metodi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Umumiy stillar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 1100px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            color: #2c3e50;
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+            grid-column: 1 / -1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #1a2a6c, #b21f1f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            color: #2c3e50;
+        }
+        
+        /* Kod va Natija qismlari */
+        .code-section, .result-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            height: fit-content;
+        }
+        
+        .section-header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .section-icon {
+            font-size: 1.5rem;
+        }
+        
+        .section-content {
+            padding: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        /* Navbar stillari */
+        .navbar {
+            background-color: #34495e;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: #3498db;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #3498db;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 5px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .hamburger:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            transition: all 0.3s;
+        }
+        
+        /* Responsivlik - Mobile ko'rinishi */
+        @media screen and (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background-color: #2c3e50;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.2);
+                padding: 20px 0;
+                gap: 0;
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-item {
+                margin: 15px 0;
+            }
+            
+            /* Hamburger animatsiyasi */
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+        }
+        
+        /* Kod ko'rinishi */
+        .code-block {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border-left: 4px solid #3498db;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .code-block code {
+            display: block;
+        }
+        
+        .html-tag {
+            color: #569cd6;
+        }
+        
+        .html-attr {
+            color: #9cdcfe;
+        }
+        
+        .html-value {
+            color: #ce9178;
+        }
+        
+        .css-selector {
+            color: #d7ba7d;
+        }
+        
+        .css-property {
+            color: #9cdcfe;
+        }
+        
+        .css-value {
+            color: #ce9178;
+        }
+        
+        .js-keyword {
+            color: #569cd6;
+        }
+        
+        .js-function {
+            color: #dcdcaa;
+        }
+        
+        .js-string {
+            color: #ce9178;
+        }
+        
+        /* Natija ko'rinishi */
+        .demo-area {
+            background: white;
+            border: 2px dashed #3498db;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .demo-title {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .screen-size {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .size-btn {
+            padding: 8px 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .size-btn:hover {
+            background: #2980b9;
+        }
+        
+        .size-btn.active {
+            background: #2c3e50;
+        }
+        
+        .result-frame {
+            width: 100%;
+            height: 300px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            transition: all 0.3s;
+        }
+        
+        .result-frame.mobile {
+            width: 375px;
+            margin: 0 auto;
+        }
+        
+        .result-frame.tablet {
+            width: 768px;
+            margin: 0 auto;
+        }
+        
+        .method-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+        
+        .method-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .method-icon {
+            font-size: 1.5rem;
+        }
+        
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .success {
+            background-color: #d1ecf1;
+            border-left: 4px solid #0dcaf0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .tool {
+            background: #3498db;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            color: #2c3e50;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 0 0 15px 15px;
+            grid-column: 1 / -1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .method-highlight {
+            background: #e8f4fc;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn.active {
+            border-bottom: 3px solid #3498db;
+            color: #3498db;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Responsive Navbar Yaratish</h1>
+            <div class="subtitle">5 Ta O'qitish Metodi Bilan Amaliy Dars</div>
+        </header>
+        
+        <!-- Kod qismi -->
+        <div class="code-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="fas fa-code section-icon"></i>
+                    <h2>Kod Ko'rinishi</h2>
+                </div>
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="html">HTML</button>
+                    <button class="tab-btn" data-tab="css">CSS</button>
+                    <button class="tab-btn" data-tab="js">JavaScript</button>
+                </div>
+            </div>
+            <div class="section-content">
+                <div class="tab-content active" id="html-tab">
+                    <div class="method-info">
+                        <div class="method-title">
+                            <span class="method-icon">✅</span>
+                            <h3>1-Metod: "Amaliy ko'rsatma"</h3>
+                        </div>
+                        <p><strong>Mazmuni:</strong> O'qituvchi yoki talaba front-end kodini real vaqt rejimida ko'rsatadi.</p>
+                        <div class="success">
+                            <strong>IT misoli:</strong> "Navbar" yasashni ekranda kod orqali amalda ko'rsatib berish.
+                        </div>
+                    </div>
+                    
+                    <h3>HTML Strukturasi:</h3>
+                    <div class="code-block">
+<code><span class="html-tag">&lt;nav</span> <span class="html-attr">class</span>=<span class="html-value">"navbar"</span><span class="html-tag">&gt;</span>
+  <span class="html-tag">&lt;div</span> <span class="html-attr">class</span>=<span class="html-value">"nav-container"</span><span class="html-tag">&gt;</span>
+    <span class="html-tag">&lt;a</span> <span class="html-attr">href</span>=<span class="html-value">"#"</span> <span class="html-attr">class</span>=<span class="html-value">"logo"</span><span class="html-tag">&gt;</span>
+      <span class="html-tag">&lt;span</span> <span class="html-attr">class</span>=<span class="html-value">"logo-icon"</span><span class="html-tag">&gt;</span>🌐<span class="html-tag">&lt;/span&gt;</span>
+      WebMaster
+    <span class="html-tag">&lt;/a&gt;</span>
+    
+    <span class="html-tag">&lt;ul</span> <span class="html-attr">class</span>=<span class="html-value">"nav-menu"</span><span class="html-tag">&gt;</span>
+      <span class="html-tag">&lt;li</span> <span class="html-attr">class</span>=<span class="html-value">"nav-item"</span><span class="html-tag">&gt;</span>
+        <span class="html-tag">&lt;a</span> <span class="html-attr">href</span>=<span class="html-value">"#"</span> <span class="html-attr">class</span>=<span class="html-value">"nav-link"</span><span class="html-tag">&gt;</span>Bosh sahifa<span class="html-tag">&lt;/a&gt;</span>
+      <span class="html-tag">&lt;/li&gt;</span>
+      <span class="html-tag">&lt;li</span> <span class="html-attr">class</span>=<span class="html-value">"nav-item"</span><span class="html-tag">&gt;</span>
+        <span class="html-tag">&lt;a</span> <span class="html-attr">href</span>=<span class="html-value">"#"</span> <span class="html-attr">class</span>=<span class="html-value">"nav-link"</span><span class="html-tag">&gt;</span>Xizmatlar<span class="html-tag">&lt;/a&gt;</span>
+      <span class="html-tag">&lt;/li&gt;</span>
+      <span class="html-tag">&lt;li</span> <span class="html-attr">class</span>=<span class="html-value">"nav-item"</span><span class="html-tag">&gt;</span>
+        <span class="html-tag">&lt;a</span> <span class="html-attr">href</span>=<span class="html-value">"#"</span> <span class="html-attr">class</span>=<span class="html-value">"nav-link"</span><span class="html-tag">&gt;</span>Loyihalar<span class="html-tag">&lt;/a&gt;</span>
+      <span class="html-tag">&lt;/li&gt;</span>
+      <span class="html-tag">&lt;li</span> <span class="html-attr">class</span>=<span class="html-value">"nav-item"</span><span class="html-tag">&gt;</span>
+        <span class="html-tag">&lt;a</span> <span class="html-attr">href</span>=<span class="html-value">"#"</span> <span class="html-attr">class</span>=<span class="html-value">"nav-link"</span><span class="html-tag">&gt;</span>Biz haqimizda<span class="html-tag">&lt;/a&gt;</span>
+      <span class="html-tag">&lt;/li&gt;</span>
+      <span class="html-tag">&lt;li</span> <span class="html-attr">class</span>=<span class="html-value">"nav-item"</span><span class="html-tag">&gt;</span>
+        <span class="html-tag">&lt;a</span> <span class="html-attr">href</span>=<span class="html-value">"#"</span> <span class="html-attr">class</span>=<span class="html-value">"nav-link"</span><span class="html-tag">&gt;</span>Aloqa<span class="html-tag">&lt;/a&gt;</span>
+      <span class="html-tag">&lt;/li&gt;</span>
+    <span class="html-tag">&lt;/ul&gt;</span>
+    
+    <span class="html-tag">&lt;div</span> <span class="html-attr">class</span>=<span class="html-value">"hamburger"</span><span class="html-tag">&gt;</span>
+      <span class="html-tag">&lt;span&gt;</span><span class="html-tag">&lt;/span&gt;</span>
+      <span class="html-tag">&lt;span&gt;</span><span class="html-tag">&lt;/span&gt;</span>
+      <span class="html-tag">&lt;span&gt;</span><span class="html-tag">&lt;/span&gt;</span>
+    <span class="html-tag">&lt;/div&gt;</span>
+  <span class="html-tag">&lt;/div&gt;</span>
+<span class="html-tag">&lt;/nav&gt;</span></code>
+                    </div>
+                    
+                    <div class="note">
+                        <strong>Ahamiyati:</strong> Talaba ko'rgan narsasini oson tushunadi, kodning qanday ishlashini real vaqtda ko'radi, xatoni qanday topish va tuzatishni o'rganadi.
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="css-tab">
+                    <h3>CSS - Desktop Ko'rinishi:</h3>
+                    <div class="code-block">
+<code><span class="css-selector">.nav-container</span> {
+  <span class="css-property">display</span>: <span class="css-value">flex</span>;
+  <span class="css-property">justify-content</span>: <span class="css-value">space-between</span>;
+  <span class="css-property">align-items</span>: <span class="css-value">center</span>;
+}
+
+<span class="css-selector">.nav-menu</span> {
+  <span class="css-property">display</span>: <span class="css-value">flex</span>;
+  <span class="css-property">list-style</span>: <span class="css-value">none</span>;
+  <span class="css-property">gap</span>: <span class="css-value">30px</span>;
+}
+
+<span class="css-selector">.hamburger</span> {
+  <span class="css-property">display</span>: <span class="css-value">none</span>; <span class="comment">/* Desktopda yashirin */</span>
+}</code>
+                    </div>
+                    
+                    <h3>CSS - Mobile Ko'rinishi:</h3>
+                    <div class="code-block">
+<code><span class="css-selector">@media screen and (max-width: 768px)</span> {
+  <span class="css-selector">.hamburger</span> {
+    <span class="css-property">display</span>: <span class="css-value">flex</span>; <span class="comment">/* Mobilda ko'rinadi */</span>
+  }
+  
+  <span class="css-selector">.nav-menu</span> {
+    <span class="css-property">position</span>: <span class="css-value">fixed</span>;
+    <span class="css-property">left</span>: <span class="css-value">-100%</span>; <span class="comment">/* Ekrandan tashqarida */</span>
+    <span class="css-property">top</span>: <span class="css-value">80px</span>;
+    <span class="css-property">flex-direction</span>: <span class="css-value">column</span>;
+    <span class="css-property">width</span>: <span class="css-value">100%</span>;
+    <span class="css-property">transition</span>: <span class="css-value">0.3s</span>;
+  }
+  
+  <span class="css-selector">.nav-menu.active</span> {
+    <span class="css-property">left</span>: <span class="css-value">0</span>; <span class="comment">/* Ekranga chiqadi */</span>
+  }
+}</code>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="js-tab">
+                    <h3>JavaScript - Hamburger Menyu:</h3>
+                    <div class="code-block">
+<code><span class="js-keyword">const</span> <span class="js-variable">hamburger</span> = <span class="js-function">document.querySelector</span>(<span class="js-string">'.hamburger'</span>);
+<span class="js-keyword">const</span> <span class="js-variable">navMenu</span> = <span class="js-function">document.querySelector</span>(<span class="js-string">'.nav-menu'</span>);
+
+<span class="js-variable">hamburger</span>.<span class="js-function">addEventListener</span>(<span class="js-string">'click'</span>, () => {
+  <span class="js-variable">hamburger</span>.<span class="js-property">classList</span>.<span class="js-function">toggle</span>(<span class="js-string">'active'</span>);
+  <span class="js-variable">navMenu</span>.<span class="js-property">classList</span>.<span class="js-function">toggle</span>(<span class="js-string">'active'</span>);
+});
+
+<span class="comment">// Menyu elementiga bosilganda menyu yopiladi</span>
+<span class="js-function">document.querySelectorAll</span>(<span class="js-string">'.nav-link'</span>).<span class="js-function">forEach</span>(<span class="js-variable">n</span> => <span class="js-variable">n</span>.<span class="js-function">addEventListener</span>(<span class="js-string">'click'</span>, () => {
+  <span class="js-variable">hamburger</span>.<span class="js-property">classList</span>.<span class="js-function">remove</span>(<span class="js-string">'active'</span>);
+  <span class="js-variable">navMenu</span>.<span class="js-property">classList</span>.<span class="js-function">remove</span>(<span class="js-string">'active'</span>);
+}));</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Natija qismi -->
+        <div class="result-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="fas fa-laptop-code section-icon"></i>
+                    <h2>Natija Ko'rinishi</h2>
+                </div>
+                <div class="screen-size">
+                    <button class="size-btn active" data-size="desktop">Desktop</button>
+                    <button class="size-btn" data-size="tablet">Tablet</button>
+                    <button class="size-btn" data-size="mobile">Mobile</button>
+                </div>
+            </div>
+            <div class="section-content">
+                <div class="demo-area">
+                    <div class="demo-title">Responsive Navbar Demo</div>
+                    <div class="result-frame" id="result-frame">
+                        <!-- Navbar demo bu yerda ko'rsatiladi -->
+                        <nav class="navbar">
+                            <div class="nav-container">
+                                <a href="#" class="logo">
+                                    <span class="logo-icon">🌐</span>
+                                    WebMaster
+                                </a>
+                                
+                                <ul class="nav-menu">
+                                    <li class="nav-item">
+                                        <a href="#" class="nav-link">Bosh sahifa</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#" class="nav-link">Xizmatlar</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#" class="nav-link">Loyihalar</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#" class="nav-link">Biz haqimizda</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#" class="nav-link">Aloqa</a>
+                                    </li>
+                                </ul>
+                                
+                                <div class="hamburger">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </nav>
+                        
+                        <div style="padding: 20px;">
+                            <h2>Responsive Navbar Demo</h2>
+                            <p>Ushbu navbar turli ekran o'lchamlarida qanday ishlashini ko'rishingiz mumkin.</p>
+                            <p>Desktop: Barcha menyu elementlari gorizontal ko'rinishda</p>
+                            <p>Tablet/Mobile: Hamburger menyu ochiladi</p>
+                            
+                            <div class="method-info">
+                                <div class="method-title">
+                                    <span class="method-icon">✅</span>
+                                    <h3>2-Metod: "Amaliy mashq"</h3>
+                                </div>
+                                <p><strong>Mazmuni:</strong> Talabalarga front-end bo'yicha mustaqil topshiriq beriladi.</p>
+                                <div class="success">
+                                    <strong>Topshiriq:</strong> "Button hover effekti bilan ishlaydigan navbar yarating" (15 daqiqa)
+                                </div>
+                                <div class="tools">
+                                    <div class="tool">Noutbuk</div>
+                                    <div class="tool">VS Code</div>
+                                    <div class="tool">Internet</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="method-info">
+                    <div class="method-title">
+                        <span class="method-icon">✅</span>
+                        <h3>3-Metod: "Juftlikda ishlash"</h3>
+                    </div>
+                    <p><strong>Mazmuni:</strong> Ikki talaba biror front-end vazifani birgalikda bajaradi.</p>
+                    <div class="success">
+                        <strong>Vazifa:</strong> "Card component yaratish" - biri HTML/CSS yozadi, ikkinchisi JavaScript
+                    </div>
+                    <div class="tools">
+                        <div class="tool">Bitta noutbuk</div>
+                        <div class="tool">GitHub Codespace</div>
+                        <div class="tool">Vazifa qog'ozi</div>
+                    </div>
+                </div>
+                
+                <div class="method-info">
+                    <div class="method-title">
+                        <span class="method-icon">✅</span>
+                        <h3>4-Metod: "Loyiha asosida o'qitish"</h3>
+                    </div>
+                    <p><strong>Mazmuni:</strong> Talabaga kichik front-end loyihani bajarish topshiriladi.</p>
+                    <div class="success">
+                        <strong>Loyiha:</strong> "3 sahifali veb-sayt yaratish" - barcha sahifalarda responsiv navbar
+                    </div>
+                    <div class="tools">
+                        <div class="tool">VS Code</div>
+                        <div class="tool">GitHub</div>
+                        <div class="tool">Figma</div>
+                    </div>
+                </div>
+                
+                <div class="method-info">
+                    <div class="method-title">
+                        <span class="method-icon">✅</span>
+                        <h3>5-Metod: "Muammoli vaziyat"</h3>
+                    </div>
+                    <p><strong>Mazmuni:</strong> O'qituvchi talabalarga muammo beradi, talabalar o'zlari yechim topadi.</p>
+                    <div class="note">
+                        <strong>Muammo:</strong> "Navbar mobil versiyasida hamburger tugmasi ishlamayapti. Faqat JavaScript yordamida to'g'rilang."
+                    </div>
+                    <div class="tools">
+                        <div class="tool">Chrome DevTools</div>
+                        <div class="tool">StackOverflow</div>
+                        <div class="tool">Kod xatolari</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Responsive Navbar Dars Materiali | 5 Ta O'qitish Metodi</p>
+            <p>Darsni samarali o'tish uchun: noutbuk, VS Code, projector, internet va tayyor kod namunalaridan foydalanildi.</p>
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript kod - Hamburger menyuni boshqarish
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Menyu elementiga bosilganda menyu yopiladi
+        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }));
+        
+        // Tab boshqaruvi
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Barcha tablarni yopish
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // Aktiv tabni ochish
+                button.classList.add('active');
+                const tabId = button.getAttribute('data-tab') + '-tab';
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Ekran o'lchamini o'zgartirish
+        document.querySelectorAll('.size-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Barcha tugmalardan active klassini olib tashlash
+                document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+                
+                // Bosilgan tugmaga active klassini qo'shish
+                button.classList.add('active');
+                
+                // Ekran o'lchamini o'zgartirish
+                const size = button.getAttribute('data-size');
+                const resultFrame = document.getElementById('result-frame');
+                
+                // Barcha klasslarni olib tashlash
+                resultFrame.classList.remove('desktop', 'tablet', 'mobile');
+                
+                // Yangi klassni qo'shish
+                if (size === 'mobile') {
+                    resultFrame.classList.add('mobile');
+                } else if (size === 'tablet') {
+                    resultFrame.classList.add('tablet');
+                }
+                // Desktop uchun hech qanday maxsus klass kerak emas
+            });
+        });
+    </script>
+</body>
+</html>
